@@ -34,7 +34,7 @@ namespace SchoolHub.Services
                 .Include(p => p.Author)
                 .FirstOrDefault(p => p.Id == id);
         }
-        public void AddProject(Project project) 
+        public void AddProject(Project project)
         {
             _context.Projects.Add(project);
             _context.SaveChanges();
@@ -48,6 +48,10 @@ namespace SchoolHub.Services
         {
             _context.Projects.Remove(project);
             _context.SaveChanges();
+        }
+        public bool ProjectExists(int id)
+        {
+            return _context.Projects.Any(p => p.Id == id);
         }
     }
 }

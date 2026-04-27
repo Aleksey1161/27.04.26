@@ -1,4 +1,5 @@
-﻿using SchoolHub.Models;
+﻿using Microsoft.EntityFrameworkCore.Metadata.Conventions;
+using SchoolHub.Models;
 
 namespace SchoolHub.Services
 {
@@ -10,7 +11,7 @@ namespace SchoolHub.Services
         void AddProject(Project project);
         void UpdateProject(Project project);
         void DeleteProject(Project project);
-    
+        bool ProjectExists(int id);   
     
     }
 }
